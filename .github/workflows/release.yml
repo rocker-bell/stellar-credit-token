@@ -26,7 +26,7 @@ jobs:
     with:
       release_name: ${{ github.event.inputs.release_name || github.ref_name }}
       release_description: "CreditToken Soroban Contract Release"
-      relative_path: '["contracts/hello-world"]'
+      relative_path: contracts/hello-world
       package: "hello-world"
     secrets:
       release_token: ${{ secrets.GITHUB_TOKEN }}
