@@ -1,10 +1,19 @@
 
-name: Build and Release CreditToken
+name: CreditToken Build Verification
 
 on:
   push:
+    branches:
+      - main
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      release_name:
+        description: "Release version"
+        required: true
+        default: "v1.0.0"
+        type: string
 
 permissions:
   id-token: write
@@ -15,7 +24,7 @@ jobs:
   release:
     uses: stellar-expert/soroban-build-workflow/.github/workflows/release.yml@main
     with:
-      release_name: ${{ github.ref_name }}
+      release_name: ${{ github.event.inputs.release_name || github.ref_name }}
       release_description: "CreditToken Soroban Contract Release"
       relative_path: '["contracts/hello-world"]'
       package: "hello-world"
